@@ -15,6 +15,7 @@ export const registerUser = async (
       res.status(400).json({ success: false, msg: "User already exists" });
       return;
     }
+    
 
     //create new user
     user = new User({
@@ -27,6 +28,8 @@ export const registerUser = async (
     //hash password
     const salt = await bcrypt.genSalt(10);
     user.password = await bcrypt.hash(password, salt);
+
+
 
     //save user
     await user.save();

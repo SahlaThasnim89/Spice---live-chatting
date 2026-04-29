@@ -1,21 +1,29 @@
+import { AuthProvider } from "@/contexts/authContext";
 import { Stack } from "expo-router";
+import { StyleSheet } from "react-native";
 import "react-native-reanimated";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import { useColorScheme } from "@/hooks/use-color-scheme";
 
-export const unstable_settings = {
-  anchor: "(tabs)",
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+const StackLayout=()=>{
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="(auth)/welcome" options={{ headerShown: false }} />
-      <Stack.Screen name="(auth)/register" options={{ headerShown: false }} />
-      <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
-    </Stack>
-  );
+  <Stack screenOptions={{headerShown:false}}>
+    <Stack.Screen name="(main)/profileModal" options={{presentation:"modal"}}/>
+  </Stack>
+  )
 }
+
+const RootLayout=()=>{
+  return (
+    <SafeAreaProvider>
+    <AuthProvider>
+      <StackLayout/>
+    </AuthProvider>
+    </SafeAreaProvider>
+  )
+}
+
+export default RootLayout;
+
+const styles=StyleSheet.create({})
+

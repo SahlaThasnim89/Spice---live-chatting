@@ -4,6 +4,8 @@ import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.ts";
 import authRoutes from "./routes/auth.routes.ts";
+import { initializeSocket } from "./socket/socket.ts";
+
 
 dotenv.config();
 
@@ -21,6 +23,10 @@ app.get("/", (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 const server = http.createServer(app);
+
+//listen to the socket events
+initializeSocket(server)
+
 
 connectDB()
   .then(() => {

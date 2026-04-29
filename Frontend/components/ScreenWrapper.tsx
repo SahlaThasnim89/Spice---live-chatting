@@ -1,6 +1,7 @@
 import { colors } from "@/constants/theme";
 import { ScreenWrapperProps } from "@/types";
 import React from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Dimensions,
   ImageBackground,
@@ -19,14 +20,24 @@ const ScreenWrapper = ({
   isModal = false,
   bgOpacity = 1,
 }: ScreenWrapperProps) => {
-  let paddingTop = Platform.OS == "ios" ? height * 0.06 : 40;
-  let paddingBottom = 25;
+  const insets = useSafeAreaInsets();
+
+
+  // let paddingTop = Platform.OS == "ios" ? height * 0.06 : 40;
+    let paddingTop = Platform.OS == "ios" ? height * 0.06 : insets.top + 12;
+  // let paddingBottom = 25;
+  let paddingBottom=insets.bottom + 12
   let paddingLeft=10;
   let paddingRight=10;
+  let marginTop;
+
+
 
   if (isModal) {
-    paddingTop = Platform.OS == "ios" ? height * 0.02 : 45;
-    paddingBottom = height * 0.02;
+    // paddingTop = Platform.OS == "ios" ? height * 0.02 : 45;
+    paddingTop=insets.top + 16
+    // paddingBottom = height * 0.02;
+    paddingBottom=insets.bottom + 16
     paddingLeft;
     paddingRight;
 
@@ -42,7 +53,7 @@ const ScreenWrapper = ({
       source={require("../assets/images/bgPattern.png")}
     >
       <View style={[{ paddingTop, paddingBottom,paddingLeft,paddingRight, flex: 1 }, style]}>
-        <StatusBar barStyle={'light-content'} backgroundColor={'transparent'}></StatusBar>
+        <StatusBar backgroundColor={'transparent'} barStyle={isModal ? "dark-content" : "light-content"}></StatusBar>
         {children}
       </View>
     </ImageBackground>

@@ -17,6 +17,7 @@ import {
   View,
 } from "react-native";
 import { colors, radius, spacingX, spacingY } from "./../../constants/theme";
+import { useAuth } from "@/contexts/authContext";
 
 const Register = () => {
   const emailRef = useRef("");
@@ -25,12 +26,20 @@ const Register = () => {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
+  const { signIn } = useAuth();
+
   const handleSubmit = async () => {
-    if(!emailRef.current||!passwordRef.current){
-      Alert.alert('Login',"please fill all the fields");
+    if (!emailRef.current || !passwordRef.current) {
+      Alert.alert("Login", "please fill all the fields");
       return;
     }
-    //good to go
+
+    try {
+      setIsLoading(true);
+      await signIn(emailRef.current, passwordRef.current);
+    } catch (error: any) {
+      Alert.alert("Login Error", error.message);
+    }
   };
 
   return (
@@ -55,11 +64,8 @@ const Register = () => {
                 <Typo size={28} fontWeight={"600"}>
                   Welcome Back
                 </Typo>
-                <Typo color={colors.neutral600}>
-                  We are happy to see you
-                </Typo>
+                <Typo color={colors.neutral600}>We are happy to see you</Typo>
               </View>
-             
 
               <Input
                 placeholder="Enter your email"
@@ -85,12 +91,16 @@ const Register = () => {
               />
               <View style={{ marginTop: spacingY._25, gap: spacingY._15 }}>
                 <Button loading={isLoading} onPress={handleSubmit}>
-                  <Typo fontWeight={'bold'} color={colors.black} size={20}>Login</Typo>
+                  <Typo fontWeight={"bold"} color={colors.black} size={20}>
+                    Login
+                  </Typo>
                 </Button>
                 <View style={styles.footer}>
                   <Typo>Don't have an account?</Typo>
-                  <Pressable onPress={()=>router.push('/(auth)/register')}>
-                    <Typo fontWeight={'bold'} color={colors.primary}>Sign Up</Typo>
+                  <Pressable onPress={() => router.push("/(auth)/register")}>
+                    <Typo fontWeight={"bold"} color={colors.primary}>
+                      Sign Up
+                    </Typo>
                   </Pressable>
                 </View>
               </View>
